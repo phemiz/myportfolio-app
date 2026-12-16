@@ -36,12 +36,14 @@ export async function getProjects(): Promise<Project[]> {
             }))
             .filter((p: Project) => typeof p.demoUrl === 'string' && (p.demoUrl.startsWith('https://') || p.demoUrl.startsWith('http://')));
 
-        // Keep only projects with public demos and merge the curated live projects
-        // without duplicating any database entry with the same slug.
-        const merged = new Map<string, Project>();
-        for (const project of onlineProjects) merged.set(project.slug, project);
-        for (const project of databaseProjects) merged.set(project.slug, project);
-        return Array.from(merged.values()).sort((a, b) => a.title.localeCompare(b.title));
+        // Only show projects already approved in the curated public-demo list.
+        // Database records may enrich those entries, but cannot introduce unverified projects.
+        const approved = new Map<string, Project>(onlineProjects.map(project => [project.slug, project]));
+        for (const project of databaseProjects) {
+            const curated = approved.get(project.slug);
+            if (curated) approved.set(project.slug, { ...curated, ...project, demoUrl: curated.demoUrl });
+        }
+        return Array.from(approved.values()).sort((a, b) => a.title.localeCompare(b.title));
     } catch (error) {
         console.error("Prisma Error loading projects; using curated live projects", error);
         return onlineProjects;
