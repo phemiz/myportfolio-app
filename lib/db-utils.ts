@@ -34,7 +34,7 @@ export async function getProjects(): Promise<Project[]> {
                 specs: p.specs ? JSON.parse(p.specs) : undefined,
                 readme: p.readme || undefined,
             }))
-            .filter((p: Project) => typeof p.demoUrl === 'string' && /^https?:\\/\\//i.test(p.demoUrl));
+            .filter((p: Project) => typeof p.demoUrl === 'string' && (p.demoUrl.startsWith('https://') || p.demoUrl.startsWith('http://')));
 
         // Keep only projects with public demos and merge the curated live projects
         // without duplicating any database entry with the same slug.
