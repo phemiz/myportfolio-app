@@ -88,12 +88,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
                 {!isCollapsed && (
                     <div className="flex gap-4">
-                        <Link
-                            href={`/projects/${project.slug}`}
-                            className="flex-1 text-center px-4 py-2 bg-white text-black text-sm font-bold rounded-lg hover:bg-white/90 transition-colors"
-                        >
-                            View Case Study
-                        </Link>
+                        {project.demoUrl && (
+                            <a
+                                href={project.demoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 text-center px-4 py-2 bg-white text-black text-sm font-bold rounded-lg hover:bg-white/90 transition-colors"
+                            >
+                                Visit Live Site
+                            </a>
+                        )}
                         {project.githubUrl && (
                             <a
                                 href={project.githubUrl}
