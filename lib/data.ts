@@ -83,6 +83,48 @@ export const projects: Project[] = [
     }
 ];
 
+/**
+ * Curated projects with verified public demos.
+ * Keep this list limited to projects that are actually reachable online.
+ * Database records are merged with this list by slug in getProjects().
+ */
+export const onlineProjects: Project[] = [
+    {
+        id: "crestoak-college",
+        slug: "crestoak-college",
+        title: "CrestOak College Website & School Portal",
+        shortDesc: "A live school website and multi-role school management portal.",
+        fullDesc: "An AI-assisted web development project for CrestOak College, combining the public school website with a role-based portal for school administration and academic workflows.",
+        status: "completed",
+        techStack: ["Next.js", "TypeScript", "PHP", "MySQL", "School Management"],
+        demoUrl: "https://crestoakcollege.com.ng",
+        images: [],
+        features: [
+            { title: "Public Website", desc: "Online school information and admissions presence." },
+            { title: "Role-Based Portal", desc: "School workflows for authorized staff and users." }
+        ],
+        readme: "Live website. Some portal features may require an authorized account."
+    },
+    {
+        id: "docmorph-studio",
+        slug: "docmorph-studio",
+        title: "DocMorph Studio",
+        shortDesc: "A browser-based document and media privacy workspace.",
+        fullDesc: "A local-first document and multimedia workspace for document conversion, OCR, PDF tools, and media metadata cleanup. Core processing is designed to run in the browser so files remain on the user's device.",
+        status: "completed",
+        techStack: ["Next.js", "TypeScript", "WebAssembly", "Web Workers", "Document Processing"],
+        githubUrl: "https://github.com/phemiz/docmorph-studio",
+        demoUrl: "https://docmorph.dev/en",
+        images: [],
+        features: [
+            { title: "Document Tools", desc: "Document conversion, PDF operations, and OCR." },
+            { title: "Media Privacy", desc: "Tools for removing image and media metadata." },
+            { title: "Local-First Processing", desc: "Core processing runs in the browser without uploading files." }
+        ],
+        readme: "Live public site: https://docmorph.dev/en. The separate Vercel preview previously listed for this project was reported as Engine Offline; this portfolio entry points to the currently reachable public site."
+    }
+];
+
 export const personalInfo = {
     name: "Phemiz",
     role: "Senior SSD & LLM Architect",
