@@ -110,18 +110,18 @@ export const onlineProjects: Project[] = [
         slug: "docmorph-studio",
         title: "DocMorph Studio",
         shortDesc: "A browser-based document and media privacy workspace.",
-        fullDesc: "A local-first document and multimedia workspace for document conversion, OCR, PDF tools, and media metadata cleanup. Core processing is designed to run in the browser so files remain on the user's device.",
-        status: "completed",
+        fullDesc: "A document and multimedia workspace preview for conversion, OCR, PDF tools, and media metadata cleanup. The public Vercel preview is reachable, but its conversion engine/backend is currently offline.",
+        status: "in-progress",
         techStack: ["Next.js", "TypeScript", "WebAssembly", "Web Workers", "Document Processing"],
         githubUrl: "https://github.com/phemiz/docmorph-studio",
-        demoUrl: "https://docmorph.dev/en",
+        demoUrl: "https://docmorph-studio.vercel.app",
         images: [],
         features: [
             { title: "Document Tools", desc: "Document conversion, PDF operations, and OCR." },
             { title: "Media Privacy", desc: "Tools for removing image and media metadata." },
             { title: "Local-First Processing", desc: "Core processing runs in the browser without uploading files." }
         ],
-        readme: "Live public site: https://docmorph.dev/en. The separate Vercel preview previously listed for this project was reported as Engine Offline; this portfolio entry points to the currently reachable public site."
+        readme: "Public preview: https://docmorph-studio.vercel.app. The page loads, but the conversion engine/backend is currently offline; this is a preview, not a fully operational hosted conversion service."
     }
 ];
 
