@@ -12,42 +12,9 @@ export interface Settings {
 }
 
 export async function getProjects(): Promise<Project[]> {
-    try {
-        const projects = await prisma.project.findMany({
-            orderBy: { createdAt: 'desc' }
-        });
-
-        const databaseProjects: Project[] = projects
-            .map((p: any) => ({
-                id: p.id,
-                slug: p.slug,
-                title: p.title,
-                shortDesc: p.shortDesc,
-                fullDesc: p.fullDesc,
-                status: p.status as 'completed' | 'in-progress' | 'near-complete',
-                techStack: JSON.parse(p.techStack),
-                llmMetadata: p.llmMetadata ? JSON.parse(p.llmMetadata) : undefined,
-                githubUrl: p.githubUrl || undefined,
-                demoUrl: p.demoUrl || undefined,
-                images: JSON.parse(p.images),
-                features: p.features ? JSON.parse(p.features) : undefined,
-                specs: p.specs ? JSON.parse(p.specs) : undefined,
-                readme: p.readme || undefined,
-            }))
-            .filter((p: Project) => typeof p.demoUrl === 'string' && (p.demoUrl.startsWith('https://') || p.demoUrl.startsWith('http://')));
-
-        // Only show projects already approved in the curated public-demo list.
-        // Database records may enrich those entries, but cannot introduce unverified projects.
-        const approved = new Map<string, Project>(onlineProjects.map(project => [project.slug, project]));
-        for (const project of databaseProjects) {
-            const curated = approved.get(project.slug);
-            if (curated) approved.set(project.slug, { ...curated, ...project, demoUrl: curated.demoUrl });
-        }
-        return Array.from(approved.values()).sort((a, b) => a.title.localeCompare(b.title));
-    } catch (error) {
-        console.error("Prisma Error loading projects; using curated live projects", error);
-        return onlineProjects;
-    }
+    // The public portfolio is intentionally driven by this reviewed allowlist.
+    // Do not let legacy database rows overwrite project descriptions, status, or URLs.
+    return [...onlineProjects].sort((a, b) => a.title.localeCompare(b.title));
 }
 
 export async function saveProjects(projects: Project[]) {
