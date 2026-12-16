@@ -1,5 +1,5 @@
 import { prisma } from './prisma';
-import { Project } from './data';
+import { Project, onlineProjects } from './data';
 
 export interface Settings {
     scrollingText: {
@@ -12,31 +12,9 @@ export interface Settings {
 }
 
 export async function getProjects(): Promise<Project[]> {
-    try {
-        const projects = await prisma.project.findMany({
-            orderBy: { createdAt: 'desc' }
-        });
-
-        return projects.map((p: any) => ({
-            id: p.id,
-            slug: p.slug,
-            title: p.title,
-            shortDesc: p.shortDesc,
-            fullDesc: p.fullDesc,
-            status: p.status as 'completed' | 'in-progress' | 'near-complete',
-            techStack: JSON.parse(p.techStack),
-            llmMetadata: p.llmMetadata ? JSON.parse(p.llmMetadata) : undefined,
-            githubUrl: p.githubUrl || undefined,
-            demoUrl: p.demoUrl || undefined,
-            images: JSON.parse(p.images),
-            features: p.features ? JSON.parse(p.features) : undefined,
-            specs: p.specs ? JSON.parse(p.specs) : undefined,
-            readme: p.readme || undefined,
-        }));
-    } catch (error) {
-        console.error("Prisma Error loading projects", error);
-        return [];
-    }
+    // The public portfolio is intentionally driven by this reviewed allowlist.
+    // Do not let legacy database rows overwrite project descriptions, status, or URLs.
+    return [...onlineProjects].sort((a, b) => a.title.localeCompare(b.title));
 }
 
 export async function saveProjects(projects: Project[]) {
