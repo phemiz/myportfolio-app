@@ -1,5 +1,5 @@
 import { prisma } from './prisma';
-import { Project } from './data';
+import { Project, onlineProjects } from './data';
 
 export interface Settings {
     scrollingText: {
@@ -17,25 +17,34 @@ export async function getProjects(): Promise<Project[]> {
             orderBy: { createdAt: 'desc' }
         });
 
-        return projects.map((p: any) => ({
-            id: p.id,
-            slug: p.slug,
-            title: p.title,
-            shortDesc: p.shortDesc,
-            fullDesc: p.fullDesc,
-            status: p.status as 'completed' | 'in-progress' | 'near-complete',
-            techStack: JSON.parse(p.techStack),
-            llmMetadata: p.llmMetadata ? JSON.parse(p.llmMetadata) : undefined,
-            githubUrl: p.githubUrl || undefined,
-            demoUrl: p.demoUrl || undefined,
-            images: JSON.parse(p.images),
-            features: p.features ? JSON.parse(p.features) : undefined,
-            specs: p.specs ? JSON.parse(p.specs) : undefined,
-            readme: p.readme || undefined,
-        }));
+        const databaseProjects: Project[] = projects
+            .map((p: any) => ({
+                id: p.id,
+                slug: p.slug,
+                title: p.title,
+                shortDesc: p.shortDesc,
+                fullDesc: p.fullDesc,
+                status: p.status as 'completed' | 'in-progress' | 'near-complete',
+                techStack: JSON.parse(p.techStack),
+                llmMetadata: p.llmMetadata ? JSON.parse(p.llmMetadata) : undefined,
+                githubUrl: p.githubUrl || undefined,
+                demoUrl: p.demoUrl || undefined,
+                images: JSON.parse(p.images),
+                features: p.features ? JSON.parse(p.features) : undefined,
+                specs: p.specs ? JSON.parse(p.specs) : undefined,
+                readme: p.readme || undefined,
+            }))
+            .filter((p: Project) => typeof p.demoUrl === 'string' && /^https?:\\/\\//i.test(p.demoUrl));
+
+        // Keep only projects with public demos and merge the curated live projects
+        // without duplicating any database entry with the same slug.
+        const merged = new Map<string, Project>();
+        for (const project of onlineProjects) merged.set(project.slug, project);
+        for (const project of databaseProjects) merged.set(project.slug, project);
+        return Array.from(merged.values()).sort((a, b) => a.title.localeCompare(b.title));
     } catch (error) {
-        console.error("Prisma Error loading projects", error);
-        return [];
+        console.error("Prisma Error loading projects; using curated live projects", error);
+        return onlineProjects;
     }
 }
 
