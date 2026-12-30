@@ -14,46 +14,42 @@ interface HomePageProps {
 
 export default async function Home({ searchParams }: HomePageProps) {
     const view = searchParams.view || "default";
-
-    // Select all projects to filter them based on view
     const allProjects = await getProjects();
     const settings = await getSettings();
 
-    // Define persona-specific content
     const personaConfig: Record<string, any> = {
         cyber: {
-            title: "Securing the Digital Frontier.",
-            subtitle: "Security Architect & Penetration Tester.",
-            description: "I specialize in vulnerability assessment, network security, and building resilient systems that defend against modern cyber threats.",
-            projectFilter: ["cybersecurity", "security", "network", "pentest", "ethical hacking"],
-            viewTitle: "Cybersecurity Portfolio"
+            title: "Security in Practice.",
+            subtitle: "Cybersecurity Analyst | SOC Analyst.",
+            description: "I document practical cybersecurity learning through SIEM, endpoint monitoring, alert investigation, vulnerability assessment and controlled security labs.",
+            projectFilter: ["cybersecurity", "security", "network", "siem", "wazuh", "soc", "malware", "vulnerability"],
+            viewTitle: "Cybersecurity Projects"
         },
         dev: {
-            title: "Crafting Digital Experiences.",
-            subtitle: "Full-Stack Web & Mobile Developer.",
-            description: "I build high-performance web applications and fluid mobile experiences using React, Next.js, and modern cross-platform technologies.",
-            projectFilter: ["web", "mobile", "react", "next.js", "frontend", "backend"],
-            viewTitle: "Software Development Portfolio"
+            title: "Building Useful Digital Products.",
+            subtitle: "AI-Assisted Full-Stack Web Developer.",
+            description: "I build and improve web applications using modern JavaScript and TypeScript technologies, with a focus on practical workflows and useful products.",
+            projectFilter: ["web", "mobile", "react", "next.js", "frontend", "backend", "typescript", "supabase"],
+            viewTitle: "Software Development Projects"
         },
         marketing: {
-            title: "Data-Driven Growth.",
-            subtitle: "Digital Strategist & Growth Marketer.",
-            description: "I leverage analytics, SEO, and content strategy to scale brands and reach target audiences with precision and impact.",
-            projectFilter: ["marketing", "seo", "analytics", "growth", "strategy"],
-            viewTitle: "Digital Marketing Portfolio"
+            title: "Technology Meets Communication.",
+            subtitle: "Digital Content & Marketing.",
+            description: "I also work across digital content, website visibility and online communication, connecting technology with practical audience needs.",
+            projectFilter: ["marketing", "seo", "analytics", "growth", "strategy", "content"],
+            viewTitle: "Digital & Marketing Projects"
         },
         default: {
-            title: "Beyond Code.",
-            subtitle: "Senior SSD Software Architect & LLM Engineer.",
-            description: "I build the platforms of tomorrow using advanced AI, robust distributed systems, and mission-critical software architecture.",
-            projectFilter: ["ai", "llm", "system", "architecture", "ssd"],
-            viewTitle: "Featured Projects"
+            title: "Security. Technology. Practical Solutions.",
+            subtitle: "Cybersecurity Analyst | SOC Analyst | Full-Stack Developer.",
+            description: "A portfolio of cybersecurity training, controlled lab exercises and independently developed web applications. Explore the work, tools and evidence behind each project.",
+            projectFilter: ["cybersecurity", "security", "wazuh", "siem", "web", "next.js", "typescript"],
+            viewTitle: "Selected Projects"
         }
     };
 
     const config = personaConfig[view] || personaConfig.default;
 
-    // Filter featured projects based on keywords in techStack or shortDesc
     const featuredProjects = allProjects
         .filter(p => {
             if (view === "default") return true;
@@ -62,17 +58,13 @@ export default async function Home({ searchParams }: HomePageProps) {
         })
         .slice(0, 3);
 
-    // If no projects match, fallback to the latest projects
     const finalProjects = featuredProjects.length > 0 ? featuredProjects : allProjects.slice(0, 3);
 
     return (
         <main className="relative min-h-screen bg-background text-white">
             <Header />
-
-            {/* Hero Section: Preserved Visual Hook */}
             <ScrollSpeakerSequence settings={settings} />
 
-            {/* Introduction Section (Dynamic Based on View) */}
             <section className="relative z-10 py-24 px-6 md:px-12 max-w-7xl mx-auto text-center">
                 <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tighter">
                     {config.title.split(".")[0]}. <br />
@@ -83,42 +75,36 @@ export default async function Home({ searchParams }: HomePageProps) {
                 </p>
                 <div className="flex justify-center gap-6">
                     <Link href="/projects" className="px-8 py-4 bg-white text-black font-bold rounded-full hover:scale-105 transition-transform">
-                        View Work
+                        View Projects
                     </Link>
                     <Link href="/about" className="px-8 py-4 border border-white/20 font-bold rounded-full hover:bg-white/10 transition-colors">
                         About Me
                     </Link>
                 </div>
-                
-                {/* View Switcher (Subtle hint for visitors) */}
-                <div className="mt-12 flex justify-center gap-4 text-xs font-semibold uppercase tracking-widest text-white/30">
-                    <Link href="/" className={view === "default" ? "text-white" : "hover:text-white/60"}>General</Link>
+
+                <div className="mt-12 flex flex-wrap justify-center gap-4 text-xs font-semibold uppercase tracking-widest text-white/30">
+                    <Link href="/" className={view === "default" ? "text-white" : "hover:text-white/60"}>Overview</Link>
                     <span>/</span>
                     <Link href="/?view=cyber" className={view === "cyber" ? "text-white" : "hover:text-white/60"}>Cybersecurity</Link>
                     <span>/</span>
-                    <Link href="/?view=dev" className={view === "dev" ? "text-white" : "hover:text-white/60"}>Software Dev</Link>
+                    <Link href="/?view=dev" className={view === "dev" ? "text-white" : "hover:text-white/60"}>Software Development</Link>
                     <span>/</span>
-                    <Link href="/?view=marketing" className={view === "marketing" ? "text-white" : "hover:text-white/60"}>Marketing</Link>
+                    <Link href="/?view=marketing" className={view === "marketing" ? "text-white" : "hover:text-white/60"}>Digital Marketing</Link>
                 </div>
             </section>
 
-            {/* Services / Expertise */}
             <ServicesSection role={view} />
-
-            {/* Strategic Collaborations */}
             <TestimonialsSection />
 
-            {/* Tech Stack Marquee */}
             <section className="relative z-10 py-12">
                 <TechStackRow technologies={settings.stackTechnology} />
             </section>
 
-            {/* Featured Projects */}
             <section className="relative z-10 py-24 px-6 md:px-12 max-w-7xl mx-auto">
                 <div className="flex justify-between items-end mb-12">
                     <div>
                         <h2 className="text-3xl font-bold mb-2">{config.viewTitle}</h2>
-                        <p className="text-white/60">Selected works matching your professional interest.</p>
+                        <p className="text-white/60">Selected work and learning projects. Open each case study for its scope and status.</p>
                     </div>
                     <Link href="/projects" className="text-sm font-medium text-white/70 hover:text-white border-b border-white/20 pb-1">
                         View All Projects &rarr;

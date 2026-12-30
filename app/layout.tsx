@@ -5,29 +5,44 @@ import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
+const portfolioUrl = "https://myportfoli0-app.vercel.app";
+
 export const metadata: Metadata = {
-    metadataBase: new URL("https://phemis.dev"),
+    metadataBase: new URL(portfolioUrl),
     title: {
-        default: "Phemis Portfolio | Software Architect & LLM Engineer",
-        template: "%s | Phemis Portfolio",
+        default: "Femi Adebayo | Cybersecurity Analyst & Full-Stack Developer",
+        template: "%s | Femi Adebayo Portfolio",
     },
-    description: "Senior SSD Software Architect & LLM Systems Engineer. Building intelligent platforms with advanced AI and distributed systems.",
-    keywords: ["Software Architect", "LLM Engineer", "SSD Architect", "AI Engineer", "Distributed Systems", "Portfolio", "Phemis"],
-    authors: [{ name: "Phemis" }],
-    creator: "Phemis",
+    description: "Portfolio of Femi Adebayo: cybersecurity training and lab projects in SIEM monitoring, SOC investigation and vulnerability assessment, alongside AI-assisted full-stack web development.",
+    keywords: [
+        "Femi Adebayo",
+        "Cybersecurity Analyst",
+        "SOC Analyst",
+        "Security Monitoring",
+        "SIEM",
+        "Wazuh",
+        "Incident Investigation",
+        "Vulnerability Assessment",
+        "Full-Stack Developer",
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "Portfolio"
+    ],
+    authors: [{ name: "Femi Adebayo" }],
+    creator: "Femi Adebayo",
     openGraph: {
         type: "website",
-        locale: "en_US",
-        url: "https://phemis.dev",
-        title: "Phemis Portfolio | Software Architect & LLM Engineer",
-        description: "Senior SSD Software Architect & LLM Systems Engineer. Building intelligent platforms with advanced AI and distributed systems.",
-        siteName: "Phemis Portfolio",
+        locale: "en_NG",
+        url: portfolioUrl,
+        title: "Femi Adebayo | Cybersecurity Analyst & Full-Stack Developer",
+        description: "Cybersecurity training, controlled lab projects and independently developed web applications.",
+        siteName: "Femi Adebayo Portfolio",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Phemis Portfolio | Software Architect & LLM Engineer",
-        description: "Senior SSD Software Architect & LLM Systems Engineer. Building intelligent platforms with advanced AI and distributed systems.",
-        creator: "@phemis",
+        title: "Femi Adebayo | Cybersecurity Analyst & Full-Stack Developer",
+        description: "Cybersecurity training, controlled lab projects and independently developed web applications.",
     },
 };
 

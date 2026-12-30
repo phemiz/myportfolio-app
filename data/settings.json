@@ -1,36 +1,37 @@
 {
   "scrollingText": {
     "section0": {
-      "heading": "Code Unbound",
-      "description": ""
+      "heading": "Cybersecurity & Technology",
+      "description": "Practical learning. Documented projects."
     },
     "section30": {
-      "heading": "Modular System Architecture.",
-      "description": "Engineered for infinite scalability."
+      "heading": "Security Monitoring & SIEM.",
+      "description": "Wazuh • Endpoint telemetry • Log analysis"
     },
     "section60": {
-      "heading": "Precision Logic, Pure Intelligence.",
-      "description": "Every component calibrated for performance."
+      "heading": "Investigate. Learn. Improve.",
+      "description": "Controlled labs • Vulnerability assessment • Web security"
     },
     "section90": {
-      "heading": "Experience the Future.",
-      "description": ""
+      "heading": "Build with Purpose.",
+      "description": "Full-stack development • Next.js • TypeScript • Supabase"
     }
   },
   "stackTechnology": [
-    "React",
+    "Wazuh",
+    "Sysmon",
+    "Wireshark",
+    "Greenbone OpenVAS",
+    "Windows Server",
+    "Linux",
+    "VMware",
     "Next.js",
     "TypeScript",
-    "Python",
-    "FastAPI",
+    "React",
+    "Supabase",
     "PostgreSQL",
-    "OpenAI",
-    "Framer Motion",
+    "Python",
     "Tailwind CSS",
-    "Node.js",
-    "Docker",
-    "AWS",
-    "Firebase",
     "Git"
   ]
 }
